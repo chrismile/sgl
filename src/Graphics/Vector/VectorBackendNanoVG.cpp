@@ -491,15 +491,16 @@ void VectorBackendNanoVG::renderEnd() {
 
 #ifndef DISABLE_MESA_INTEROP_WORKAROUND
         /*
-         * GL_EXT_semaphore is broken in all Mesa drivers as of 2025-05-31.
-         * - https://gitlab.freedesktop.org/mesa/mesa/-/issues/12650
-         * - Fixes for Intel drivers in: https://gitlab.freedesktop.org/tpalli/mesa/-/commits/sync-that-fence
-         * For now I will assume that this will be fixed by Mesa 27.0.
-         * This code can be updated in the future to reflect when the fix has landed.
+         * GL_EXT_semaphore was broken in all Mesa drivers as of 2025-05-31. Related issues:
+         * - https://gitlab.freedesktop.org/mesa/mesa/-/work_items/12650
+         * - https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45196
+         * - https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17084
+         * - https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46960
+         * I confirmed the semaphore issue still happens with Mesa 26.2.7, but not with 26.2.8 or 26.3.0.
          */
         if ((device->getDeviceDriverId() == VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA
                     || device->getDeviceDriverId() == VK_DRIVER_ID_MESA_RADV)
-                && device->getIsDriverVersionLessThan(vk::DriverVersion{ 27, 0, 0, 0 })) {
+                && device->getIsDriverVersionLessThan(vk::DriverVersion{ 26, 2, 8, 0 })) {
             glFinish();
         }
 #endif
