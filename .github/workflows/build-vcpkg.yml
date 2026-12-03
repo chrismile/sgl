@@ -31,7 +31,7 @@ jobs:
       VCPKG_ROOT: ${{ github.workspace }}/third_party/vcpkg
       VCPKG_CACHE_DIR: ${{ github.workspace }}/third_party/vcpkg/bincache
       VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}/third_party/vcpkg/bincache,readwrite
-      VCPKG_COMMIT_ID: "aae277acf4e7de287ddb5e208b5316614de6aad7"
+      VCPKG_COMMIT_ID: "1c690c20c9d0a0bb0e659468556bed30eaf6a90a"
 
     steps:
       - uses: actions/checkout@v2
