@@ -95,9 +95,9 @@ jobs:
               sudo wget -qO /etc/apt/sources.list.d/lunarg-vulkan-${distro_code_name}.list \
               https://packages.lunarg.com/vulkan/lunarg-vulkan-${distro_code_name}.list
               sudo apt update
-              sudo apt install -y vulkan-sdk
+              sudo apt install -y vulkan-sdk libxcursor-dev libxtst-dev libudev-dev
             elif dpkg --compare-versions "$distro_release" "ge" "24.04"; then
-              sudo apt install -y libvulkan-dev
+              sudo apt install -y libvulkan-dev libxcursor-dev libxtst-dev libudev-dev
             else
               echo "Unpacking Vulkan SDK from an archive file..."
               curl --silent --show-error --fail -O https://sdk.lunarg.com/sdk/download/latest/linux/vulkan-sdk.tar.gz
@@ -114,7 +114,8 @@ jobs:
             fi
             # Also install the dependencies for building ports like GLEW here.
             sudo apt install -y libgl-dev libxmu-dev libxi-dev libx11-dev libxft-dev libxext-dev libxrandr-dev \
-            libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev autoconf-archive
+            libwayland-dev libxkbcommon-dev libegl1-mesa-dev libibus-1.0-dev autoconf-archive \
+            libxcursor-dev libxtst-dev libudev-dev
           elif [ "$RUNNER_OS" == "Windows" ]; then
             # Chocolatey is broken as of 2023-07-07
             #choco install vulkan-sdk
