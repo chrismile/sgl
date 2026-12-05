@@ -26,6 +26,11 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+// Include early to work around GCC 15.2 macro collision bug: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123155
+#ifdef SUPPORT_OPENCL_INTEROP
+#include <Graphics/Vulkan/Utils/InteropOpenCL.hpp>
+#endif
+
 #include <map>
 #include <Utils/File/Logfile.hpp>
 #include <Graphics/Vulkan/Utils/Device.hpp>
@@ -36,9 +41,6 @@
 #endif
 #ifdef SUPPORT_HIP_INTEROP
 #include <Graphics/Vulkan/Utils/InteropHIP.hpp>
-#endif
-#ifdef SUPPORT_OPENCL_INTEROP
-#include <Graphics/Vulkan/Utils/InteropOpenCL.hpp>
 #endif
 #ifdef SUPPORT_LEVEL_ZERO_INTEROP
 #include <Graphics/Vulkan/Utils/InteropLevelZero.hpp>
