@@ -141,10 +141,10 @@ static void pythonInit(int argc, char *argv[]) {
 #ifdef USE_PY_INIT_CONFIG
             config.isolated = 1;
             PyConfig_SetString(&config, &config.home, PYTHONHOME);
-            Py_SetPath(PYTHONPATH ":" PYTHONPATH "/site-packages:" PYTHONPATH "/lib-dynload");
+            PyWideStringList_Append(&config.module_search_paths, PYTHONPATH ":" PYTHONPATH "/site-packages:" PYTHONPATH "/lib-dynload");
 #else
             Py_SetPythonHome(PYTHONHOME);
-            PyWideStringList_Append(&config.module_search_paths, PYTHONPATH ":" PYTHONPATH "/site-packages:" PYTHONPATH "/lib-dynload");
+            Py_SetPath(PYTHONPATH ":" PYTHONPATH "/site-packages:" PYTHONPATH "/lib-dynload");
 #endif
         }
 #endif // __MINGW32__
